@@ -16,6 +16,10 @@ Unreleased
   * Simplify docker release scripts (#197)
   * Bump dependencies (#195, #220)
   * Replace gorilla/websocket with coder/websocket; require Go 1.26 (#226)
+  * Refuse WebSocket connections with 503 once the server is closed
+  * Send a close frame (1001, going away) to clients when the server is closed
+  * Drop clients that stop reading, after a 10s write timeout
+  * UI: only reset the reconnection backoff once the server has sent data
 
 v0.8.2 / 2026-08-29
 ==============
